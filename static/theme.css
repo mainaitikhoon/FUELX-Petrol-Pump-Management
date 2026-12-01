@@ -1,0 +1,530 @@
+/* =========================================
+   FUELX - GLOBAL THEME
+   Dark Fuel Station | Golden Orange
+========================================= */
+
+:root {
+    --bg-main: #0b0907;
+    --bg-sidebar: #100e0c;
+    --bg-card: #191410;
+    --bg-input: #100d0a;
+
+    --gold: #ffb02e;
+    --gold-light: #ffd16a;
+    --orange: #ff922e;
+
+    --text-main: #fff8ed;
+    --text-muted: #b9a995;
+
+    --border: #44301c;
+    --success: #38c982;
+    --danger: #e05252;
+    --warning: #ffb02e;
+}
+
+/* GLOBAL */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--text-main);
+
+    background:
+        radial-gradient(
+            circle at 5% 10%,
+            rgba(133, 65, 15, 0.30),
+            transparent 35%
+        ),
+        radial-gradient(
+            circle at 95% 95%,
+            rgba(15, 75, 42, 0.16),
+            transparent 30%
+        ),
+        var(--bg-main);
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--gold-light);
+}
+
+/* HEADINGS */
+
+h1, h2, h3, h4 {
+    color: var(--text-main);
+    margin-bottom: 15px;
+}
+
+p {
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    width: 92%;
+    max-width: 1250px;
+    margin: 30px auto;
+}
+
+/* CARDS */
+
+.card {
+    background: linear-gradient(
+        145deg,
+        #211910,
+        #15110d
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    border-color: var(--gold);
+    transform: translateY(-3px);
+}
+
+/* BUTTONS */
+
+button,
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 9px;
+
+    padding: 12px 20px;
+
+    background: linear-gradient(
+        100deg,
+        var(--gold-light),
+        var(--orange)
+    );
+
+    color: #170e05;
+    font-weight: bold;
+    font-size: 14px;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+button:hover,
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(255, 165, 40, 0.25);
+}
+
+/* SECONDARY BUTTON */
+
+.btn-secondary {
+    background: #292019;
+    color: var(--text-main);
+    border: 1px solid var(--border);
+}
+
+/* DANGER BUTTON */
+
+.btn-danger {
+    background: #5b1919;
+    color: white;
+}
+
+/* INPUT FIELDS */
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 13px 14px;
+
+    background: var(--bg-input);
+    color: var(--text-main);
+
+    border: 1px solid #58412a;
+    border-radius: 9px;
+
+    outline: none;
+    font-size: 14px;
+
+    transition: 0.25s ease;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 176, 46, 0.12);
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+
+    color: var(--gold-light);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+/* TABLES */
+
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--text-main);
+}
+
+th {
+    background: #302012;
+    color: var(--gold-light);
+
+    padding: 16px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #35271b;
+}
+
+tr:hover td {
+    background: rgba(255, 176, 46, 0.045);
+}
+
+/* STATUS BADGES */
+
+.badge {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.badge-success {
+    color: #65e5a7;
+    background: rgba(56, 201, 130, 0.12);
+}
+
+.badge-warning {
+    color: #ffd16a;
+    background: rgba(255, 176, 46, 0.12);
+}
+
+.badge-danger {
+    color: #ff7777;
+    background: rgba(224, 82, 82, 0.12);
+}
+
+/* PAGE HEADER */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    color: var(--gold-light);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 245px;
+    height: 100vh;
+
+    padding: 25px 16px;
+
+    background: var(--bg-sidebar);
+    border-right: 1px solid #35271b;
+
+    overflow-y: auto;
+    z-index: 100;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 45px;
+}
+
+.brand-icon {
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    background: linear-gradient(120deg, var(--gold-light), var(--orange));
+
+    color: #211000;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.brand-name {
+    color: var(--text-main);
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.sidebar-label {
+    color: #887663;
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    margin: 20px 10px 12px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 7px;
+
+    border-radius: 9px;
+    color: #e9dfd2;
+
+    transition: 0.25s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: rgba(255, 176, 46, 0.12);
+    border: 1px solid #704817;
+    color: var(--gold-light);
+}
+
+/* MAIN CONTENT WITH SIDEBAR */
+
+.main-content {
+    margin-left: 245px;
+    padding: 30px 34px;
+    min-height: 100vh;
+}
+
+/* DASHBOARD GRID */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.modules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+/* HERO BANNER */
+
+.hero-banner {
+    position: relative;
+    overflow: hidden;
+
+    padding: 38px;
+    margin-bottom: 30px;
+
+    border-radius: 18px;
+    border: 1px solid var(--border);
+
+    background: linear-gradient(
+        110deg,
+        #3b2410,
+        #19130e 70%
+    );
+}
+
+.hero-banner h1 {
+    font-size: 34px;
+    max-width: 650px;
+}
+
+.hero-banner span {
+    color: var(--gold);
+}
+
+/* PETROL PUMP DECORATIVE ANIMATION */
+
+.pump-animation {
+    position: absolute;
+    right: 8%;
+    bottom: 0;
+
+    font-size: 115px;
+
+    animation: pumpFloat 3s ease-in-out infinite;
+
+    filter: drop-shadow(0 0 18px rgba(255, 166, 45, 0.45));
+}
+
+@keyframes pumpFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* FUEL FLOW EFFECT */
+
+.fuel-flow {
+    width: 55px;
+    height: 5px;
+
+    background: var(--gold);
+    border-radius: 10px;
+
+    animation: fuelFlow 1.5s linear infinite;
+}
+
+@keyframes fuelFlow {
+    0% {
+        opacity: 0.3;
+        transform: scaleX(0.3);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+
+    100% {
+        opacity: 0.3;
+        transform: scaleX(0.3);
+    }
+}
+
+/* DIVIDERS */
+
+hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 22px 0;
+}
+
+/* FOOTER */
+
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #917d67;
+    font-size: 12px;
+}
+
+/* LOGIN / EDIT FORM CARD */
+
+.form-card {
+    width: 95%;
+    max-width: 550px;
+
+    margin: 50px auto;
+    padding: 32px;
+
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .modules-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 20px;
+    }
+
+    .stats-grid,
+    .modules-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-banner {
+        padding: 25px;
+    }
+
+    .hero-banner h1 {
+        font-size: 25px;
+    }
+
+    .pump-animation {
+        position: relative;
+        right: auto;
+        font-size: 70px;
+        margin-top: 15px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
