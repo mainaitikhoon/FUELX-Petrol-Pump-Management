@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUELX | Dashboard</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff9f36'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23ffd36b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='34' font-weight='bold' fill='%232a1604'%3EF%3C/text%3E%3C/svg%3E">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: #fff8ef;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #090806;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 245px 1fr;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 245px;
+            height: 100vh;
+            padding: 26px 16px;
+            overflow-y: auto;
+            border-right: 1px solid rgba(255,255,255,.10);
+            background:
+                radial-gradient(circle at 30% 0%, rgba(255,157,47,.16), transparent 30%),
+                #11100d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 37px;
+            padding: 5px 9px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            color: #281403;
+            font-size: 21px;
+            font-weight: bold;
+            border-radius: 50%;
+            background: linear-gradient(135deg,#ffd36b,#ff9f36);
+            box-shadow: 0 0 24px rgba(255,157,47,.42);
+        }
+
+        .brand strong {
+            font-size: 19px;
+            letter-spacing: 3px;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 3px;
+            color: #9c9389;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            margin: 0 0 9px 10px;
+            color: #7e756d;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            display: block;
+            margin-bottom: 6px;
+            padding: 12px;
+            color: #c9c0b5;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff3df;
+            border-color: rgba(255,157,47,.32);
+            background: rgba(255,157,47,.11);
+        }
+
+        .nav-link span {
+            display: inline-block;
+            width: 27px;
+            color: #ffad4d;
+            text-align: center;
+        }
+
+        .logout {
+            display: block;
+            margin: 30px 5px 0;
+            padding: 12px;
+            color: #ffc8c8;
+            font-size: 13px;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid rgba(255,100,100,.28);
+            border-radius: 10px;
+            background: rgba(170,30,30,.14);
+        }
+
+        .content {
+            grid-column: 2;
+            min-height: 100vh;
+            padding: 28px 34px;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(255,157,47,.13), transparent 26%),
+                radial-gradient(circle at 13% 90%, rgba(80,229,154,.08), transparent 24%),
+                #090806;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: #aaa096;
+            font-size: 11px;
+            letter-spacing: 1.4px;
+        }
+
+        .topbar h1 {
+            margin: 7px 0 0;
+            font-size: 28px;
+        }
+
+        .online {
+            padding: 10px 14px;
+            color: #c4f6db;
+            font-size: 12px;
+            border: 1px solid rgba(80,229,154,.28);
+            border-radius: 22px;
+            background: rgba(35,145,92,.13);
+        }
+
+        .banner {
+            position: relative;
+            margin-top: 25px;
+            padding: 38px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 22px;
+            background:
+                linear-gradient(115deg,rgba(255,157,47,.17),transparent 50%),
+                #15120e;
+        }
+
+        .banner::after {
+            content: "F";
+            position: absolute;
+            right: 50px;
+            bottom: -45px;
+            color: rgba(255,211,107,.10);
+            font-size: 240px;
+            font-weight: bold;
+        }
+
+        .banner p {
+            position: relative;
+            z-index: 1;
+            margin: 0;
+            color: #ffbd67;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .banner h2 {
+            position: relative;
+            z-index: 1;
+            max-width: 570px;
+            margin: 13px 0 0;
+            font-size: 32px;
+        }
+
+        .banner h2 span {
+            color: #ffad4d;
+        }
+
+        .banner-text {
+            position: relative;
+            z-index: 1;
+            max-width: 540px;
+            color: #bbb1a5 !important;
+            line-height: 1.65;
+            font-size: 14px !important;
+            letter-spacing: 0 !important;
+            margin-top: 12px !important;
+        }
+
+        .section-title {
+            margin: 30px 0 15px;
+            font-size: 20px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 15px;
+        }
+
+        .card {
+            min-height: 155px;
+            padding: 20px;
+            color: #fff8ef;
+            text-decoration: none;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 16px;
+            background: linear-gradient(145deg,#211e19,#12110f);
+            transition: .22s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,157,47,.65);
+            box-shadow: 0 16px 28px rgba(0,0,0,.30);
+        }
+
+        .card-icon {
+            color: #ffad4d;
+            font-size: 25px;
+        }
+
+        .card h3 {
+            margin: 17px 0 7px;
+            font-size: 15px;
+        }
+
+        .card p {
+            margin: 0;
+            color: #aaa096;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        /* ANALYTICS */
+
+        .analytics-section {
+            margin-top: 38px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2,minmax(0,1fr));
+            gap: 18px;
+        }
+
+        .chart-card {
+            min-width: 0;
+            padding: 22px;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 17px;
+            background: linear-gradient(145deg,#211e19,#12110f);
+            transition: .2s;
+        }
+
+        .chart-card:hover {
+            border-color: rgba(255,173,77,.4);
+        }
+
+        .chart-card h3 {
+            margin: 0 0 8px;
+            color: #ffd36b;
+            font-size: 16px;
+        }
+
+        .chart-card p {
+            margin: 0 0 20px;
+            color: #aaa096;
+            font-size: 12px;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 280px;
+            width: 100%;
+        }
+
+        .chart-card.full-width {
+            grid-column: 1/-1;
+        }
+
+        /* ABOUT US */
+
+        .about-section {
+            margin-top: 45px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 20px;
+            background: linear-gradient(145deg,#19150f,#100e0b);
+        }
+
+        .about-heading {
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .about-heading span {
+            color: #ffad4d;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .about-heading h2 {
+            margin: 10px 0;
+            font-size: 27px;
+        }
+
+        .about-heading p {
+            color: #aaa096;
+            font-size: 13px;
+        }
+
+        .developer-grid {
+            display: grid;
+            grid-template-columns: repeat(3,minmax(0,1fr));
+            gap: 18px;
+        }
+
+        .developer-card {
+            padding: 25px 15px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,.10);
+            border-radius: 15px;
+            background: linear-gradient(145deg,#242019,#14120f);
+            transition: .25s;
+        }
+
+        .developer-card:hover {
+            transform: translateY(-6px);
+            border-color: #ffad4d;
+        }
+
+        .developer-avatar {
+            width: 85px;
+            height: 85px;
+            margin: 0 auto 16px;
+            display: grid;
+            place-items: center;
+            color: #281403;
+            font-size: 25px;
+            font-weight: bold;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid #ffad4d;
+            background: linear-gradient(135deg,#ffd36b,#ff9f36);
+        }
+
+        .developer-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .developer-card h3 {
+            margin: 8px 0;
+            font-size: 17px;
+        }
+
+        .developer-card p {
+            color: #ffad4d;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        .developer-social {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 9px 15px;
+            color: #ffd36b;
+            font-size: 12px;
+            text-decoration: none;
+            border: 1px solid rgba(255,157,47,.35);
+            border-radius: 7px;
+            transition: .2s;
+        }
+
+        .developer-social:hover {
+            color: #1a1005;
+            background: #ffbd67;
+        }
+
+        .contact-box {
+            margin-top: 25px;
+            padding: 25px;
+            text-align: center;
+            border: 1px solid rgba(255,157,47,.25);
+            border-radius: 14px;
+            background: rgba(255,157,47,.06);
+        }
+
+        .contact-box h3 {
+            margin-top: 0;
+            color: #ffd36b;
+        }
+
+        .contact-box p {
+            color: #aaa096;
+            font-size: 13px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .contact-button {
+            display: inline-block;
+            padding: 11px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+            transition: .2s;
+        }
+
+        .email-button {
+            color: #211405;
+            background: linear-gradient(135deg,#ffd36b,#ff9f36);
+        }
+
+        .whatsapp-button {
+            color: white;
+            background: #168b58;
+        }
+
+        .contact-button:hover {
+            transform: translateY(-3px);
+        }
+
+        footer {
+            width: 100%;
+            margin: 35px auto 0;
+            padding: 20px 10px;
+            color: #81766b;
+            font-size: 11px;
+            line-height: 1.8;
+            text-align: center;
+        }
+
+        @media(max-width:900px) {
+            .app {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                width: auto;
+                height: auto;
+            }
+
+            .content {
+                grid-column: 1;
+                padding: 22px 16px;
+            }
+
+            .cards {
+                grid-template-columns: repeat(2,1fr);
+            }
+        }
+
+        @media(max-width:700px) {
+            .developer-grid,
+            .analytics-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-card.full-width {
+                grid-column: auto;
+            }
+
+            .about-section {
+                padding: 20px 14px;
+            }
+
+            .banner {
+                padding: 25px;
+            }
+
+            .banner h2 {
+                font-size: 25px;
+            }
+
+            .topbar h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">F</div>
+            <div>
+                <strong>FUELX</strong>
+                <small>COMMAND CENTER</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a class="nav-link active" href="/dashboard"><span>◉</span> Dashboard</a>
+        <a class="nav-link" href="/fuel"><span>⛽</span> Fuel Management</a>
+        <a class="nav-link" href="/stock"><span>▣</span> Stock Management</a>
+        <a class="nav-link" href="/customers"><span>♙</span> Customer Management</a>
+        <a class="nav-link" href="/billing"><span>₹</span> Billing System</a>
+        <a class="nav-link" href="/employees"><span>♚</span> Employee Management</a>
+        <a class="nav-link" href="/sales"><span>↗</span> Sales Records</a>
+        <a class="nav-link" href="/reports"><span>▥</span> Reports & Summary</a>
+        <a class="nav-link" href="#about"><span>✦</span> About Us</a>
+
+        <a class="logout" href="/logout">Logout</a>
+
+    </aside>
+
+    <main class="content">
+
+        <header class="topbar">
+            <div>
+                <p>FUELX • PETROL PUMP MANAGEMENT SYSTEM</p>
+                <h1>Welcome to your command center</h1>
+            </div>
+            <div class="online">● System Online</div>
+        </header>
+
+        <section class="banner">
+            <p>FUELX SMART OPERATIONS</p>
+
+            <h2>
+                Manage every fuel-pump activity from
+                <span>one place.</span>
+            </h2>
+
+            <p class="banner-text">
+                Quickly manage fuel, stock, billing, customers,
+                employees, sales records and reports.
+            </p>
+        </section>
+
+        <h2 class="section-title">Quick Access Modules</h2>
+
+        <section class="cards">
+
+            <a class="card" href="/fuel">
+                <div class="card-icon">⛽</div>
+                <h3>Fuel Management</h3>
+                <p>Add fuel, price and available stock.</p>
+            </a>
+
+            <a class="card" href="/stock">
+                <div class="card-icon">▣</div>
+                <h3>Stock Management</h3>
+                <p>View stock history and alerts.</p>
+            </a>
+
+            <a class="card" href="/customers">
+                <div class="card-icon">♙</div>
+                <h3>Customers</h3>
+                <p>Manage customer records.</p>
+            </a>
+
+            <a class="card" href="/billing">
+                <div class="card-icon">₹</div>
+                <h3>Billing System</h3>
+                <p>Create bills and deduct stock.</p>
+            </a>
+
+            <a class="card" href="/employees">
+                <div class="card-icon">♚</div>
+                <h3>Employees</h3>
+                <p>Manage employee details.</p>
+            </a>
+
+            <a class="card" href="/sales">
+                <div class="card-icon">↗</div>
+                <h3>Sales Records</h3>
+                <p>Review all completed sales.</p>
+            </a>
+
+            <a class="card" href="/reports">
+                <div class="card-icon">▥</div>
+                <h3>Reports & Summary</h3>
+                <p>View reports and export CSV files.</p>
+            </a>
+
+            <a class="card" href="#about">
+                <div class="card-icon">✦</div>
+                <h3>About FUELX</h3>
+                <p>Meet our developers and connect with our team.</p>
+            </a>
+
+        </section>
+
+        <!-- BUSINESS ANALYTICS -->
+
+        <section class="analytics-section">
+
+            <h2 class="section-title">Business Analytics</h2>
+
+            <div class="analytics-grid">
+
+                <div class="chart-card">
+                    <h3>Daily Sales Analytics</h3>
+                    <p>Revenue generated during the last 7 days</p>
+                    <div class="chart-container">
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h3>Monthly Revenue Trend</h3>
+                    <p>Revenue generated during the last 6 months</p>
+                    <div class="chart-container">
+                        <canvas id="monthlyChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-card full-width">
+                    <h3>Fuel-wise Sales Distribution</h3>
+                    <p>Total litres sold for each fuel type</p>
+                    <div class="chart-container">
+                        <canvas id="fuelChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <p id="analyticsStatus"
+                style="color:#aaa096;font-size:12px;margin-top:12px;">
+                Loading analytics...
+            </p>
+
+        </section>
+
+        <!-- ABOUT FUELX -->
+
+        <section class="about-section" id="about">
+
+            <div class="about-heading">
+                <span>THE TEAM BEHIND FUELX</span>
+                <h2>Meet Our Developers</h2>
+                <p>Three minds. One vision. One platform.</p>
+            </div>
+
+            <div class="developer-grid">
+
+                <div class="developer-card">
+                    <div class="developer-avatar">
+                        <img src="/static/naitik.jpg" alt="Naitik Parihar">
+                    </div>
+                    <h3>Naitik Parihar</h3>
+                    <p>DEVELOPER</p>
+                    <a class="developer-social"
+                        href="https://www.instagram.com/mainxitikhoon/"
+                        target="_blank" rel="noopener noreferrer">
+                        Instagram ↗
+                    </a>
+                </div>
+
+                <div class="developer-card">
+                    <div class="developer-avatar">PS</div>
+                    <h3>Pragun Sharma</h3>
+                    <p>DEVELOPER</p>
+                    <a class="developer-social"
+                        href="https://www.instagram.com/pragunshrma/"
+                        target="_blank" rel="noopener noreferrer">
+                        Instagram ↗
+                    </a>
+                </div>
+
+                <div class="developer-card">
+                    <div class="developer-avatar">KS</div>
+                    <h3>Krishna Singh</h3>
+                    <p>DEVELOPER</p>
+                    <a class="developer-social"
+                        href="https://www.instagram.com/singhkrishxna/"
+                        target="_blank" rel="noopener noreferrer">
+                        Instagram ↗
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="contact-box">
+
+                <h3>Connect With Team FUELX</h3>
+
+                <p>
+                    Have questions, suggestions or feedback?
+                    We would love to hear from you.
+                </p>
+
+                <div class="contact-buttons">
+
+                    <a class="contact-button email-button"
+                        href="https://mail.google.com/mail/?view=cm&to=nxitik.business%40gmail.com"
+                        target="_blank" rel="noopener noreferrer">
+                        ✉ Email Us
+                    </a>
+
+                    <a class="contact-button whatsapp-button"
+                        href="https://wa.me/919045387264"
+                        target="_blank" rel="noopener noreferrer">
+                        WhatsApp Us ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            © 2026 FUELX. All Rights Reserved.<br>
+            Developed by Naitik Parihar, Krishna Singh & Pragun Sharma
+        </footer>
+
+    </main>
+
+</div>
+
+<!-- CHART.JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+let dailyChartInstance = null;
+let monthlyChartInstance = null;
+let fuelChartInstance = null;
+
+async function loadAnalytics() {
+
+    const status = document.getElementById("analyticsStatus");
+
+    try {
+
+        if (typeof Chart === "undefined") {
+            throw new Error("Chart.js could not load. Check internet connection.");
+        }
+
+        const response = await fetch("/analytics-data", {
+            cache: "no-store"
+        });
+
+        if (!response.ok) {
+            throw new Error("Analytics API returned status " + response.status);
+        }
+
+        const data = await response.json();
+
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: {
+                        color: "#fff8ef"
+                    }
+                }
+            },
+            scales: {
+                x: {
+                    ticks: {
+                        color: "#aaa096"
+                    },
+                    grid: {
+                        color: "rgba(255,255,255,0.06)"
+                    }
+                },
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        color: "#aaa096"
+                    },
+                    grid: {
+                        color: "rgba(255,255,255,0.06)"
+                    }
+                }
+            }
+        };
+
+        // DAILY SALES BAR CHART
+
+        if (dailyChartInstance) {
+            dailyChartInstance.destroy();
+        }
+
+        dailyChartInstance = new Chart(
+            document.getElementById("dailyChart"),
+            {
+                type: "bar",
+                data: {
+                    labels: data.dailyLabels,
+                    datasets: [{
+                        label: "Revenue (₹)",
+                        data: data.dailyRevenue,
+                        backgroundColor: "#ffad4d",
+                        borderRadius: 7,
+                        maxBarThickness: 45
+                    }]
+                },
+                options: commonOptions
+            }
+        );
+
+        // MONTHLY REVENUE LINE CHART
+
+        if (monthlyChartInstance) {
+            monthlyChartInstance.destroy();
+        }
+
+        monthlyChartInstance = new Chart(
+            document.getElementById("monthlyChart"),
+            {
+                type: "line",
+                data: {
+                    labels: data.monthlyLabels,
+                    datasets: [{
+                        label: "Monthly Revenue (₹)",
+                        data: data.monthlyRevenue,
+                        borderColor: "#ffd36b",
+                        backgroundColor: "rgba(255,211,107,0.12)",
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 5,
+                        pointBackgroundColor: "#ffad4d"
+                    }]
+                },
+                options: commonOptions
+            }
+        );
+
+        // FUEL-WISE DOUGHNUT CHART
+
+        if (fuelChartInstance) {
+            fuelChartInstance.destroy();
+        }
+
+        fuelChartInstance = new Chart(
+            document.getElementById("fuelChart"),
+            {
+                type: "doughnut",
+                data: {
+                    labels: data.fuelLabels,
+                    datasets: [{
+                        label: "Litres Sold",
+                        data: data.fuelSales,
+                        backgroundColor: [
+                            "#ffad4d",
+                            "#ffd36b",
+                            "#50e59a",
+                            "#4da6ff",
+                            "#d17aff"
+                        ],
+                        borderColor: "#15120e",
+                        borderWidth: 3,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: "bottom",
+                            labels: {
+                                color: "#fff8ef",
+                                padding: 20
+                            }
+                        }
+                    }
+                }
+            }
+        );
+
+        status.textContent = "✓ Analytics loaded successfully from FUELX database.";
+        status.style.color = "#50e59a";
+
+    } catch (error) {
+
+        console.error("FUELX Analytics Error:", error);
+
+        status.textContent = "Unable to load analytics: " + error.message;
+        status.style.color = "#ff7777";
+
+    }
+
+}
+
+loadAnalytics();
+
+</script>
+
+</body>
+</html>
