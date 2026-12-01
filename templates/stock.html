@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUELX | Stock Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            background:
+                radial-gradient(circle at 85% 5%, rgba(255, 159, 54, 0.10), transparent 28%),
+                radial-gradient(circle at 10% 90%, rgba(40, 120, 70, 0.07), transparent 25%),
+                #090806;
+            color: #fff8ef;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background:
+                radial-gradient(circle at top left, rgba(255, 159, 54, 0.09), transparent 35%),
+                #11100d;
+            border-right: 1px solid rgba(255, 179, 80, 0.13);
+            padding: 28px 18px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0 8px;
+            margin-bottom: 42px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #ffd36b, #ff9f36);
+            color: #17100a;
+            font-size: 23px;
+            font-weight: 900;
+        }
+
+        .brand-name {
+            font-size: 21px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            color: #fff8ef;
+        }
+
+        .brand-subtitle {
+            font-size: 9px;
+            letter-spacing: 2px;
+            color: #aaa096;
+            margin-top: 4px;
+        }
+
+        .sidebar-label {
+            color: #81796e;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            padding: 0 12px;
+            margin-bottom: 15px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #c9c0b5;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 9px;
+            font-size: 13px;
+            transition: 0.25s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            color: #ffd36b;
+            background: rgba(255, 159, 54, 0.11);
+            border-left: 3px solid #ffad4d;
+        }
+
+        .sidebar-footer {
+            position: absolute;
+            bottom: 25px;
+            left: 25px;
+            color: #777067;
+            font-size: 11px;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            width: calc(100% - 250px);
+            margin-left: 250px;
+            padding: 35px 40px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 28px;
+        }
+
+        .page-label {
+            color: #ffbd67;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 9px;
+        }
+
+        .page-title {
+            font-size: 29px;
+            font-weight: 800;
+            color: #fff8ef;
+        }
+
+        .page-description {
+            color: #aaa096;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .status-badge {
+            padding: 9px 15px;
+            border: 1px solid rgba(255, 179, 80, 0.25);
+            border-radius: 30px;
+            color: #ffd36b;
+            background: rgba(255, 159, 54, 0.08);
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        /* HERO BANNER */
+
+        .hero-banner {
+            background:
+                radial-gradient(circle at 90% 50%, rgba(255, 159, 54, 0.18), transparent 35%),
+                linear-gradient(110deg, #21170e, #15120e);
+            border: 1px solid rgba(255, 179, 80, 0.23);
+            border-radius: 22px;
+            padding: 28px 30px;
+            margin-bottom: 28px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-banner h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+            color: #fff8ef;
+        }
+
+        .hero-banner p {
+            color: #b9aa97;
+            font-size: 13px;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            color: #ffbd67;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        /* CARDS */
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: linear-gradient(145deg, #211e19, #12110f);
+            border: 1px solid rgba(255, 179, 80, 0.14);
+            border-radius: 16px;
+            padding: 25px;
+            transition: 0.25s;
+            min-width: 0;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(255, 179, 80, 0.35);
+        }
+
+        .card-heading {
+            font-size: 17px;
+            font-weight: bold;
+            color: #fff8ef;
+            margin-bottom: 7px;
+        }
+
+        .card-subtitle {
+            font-size: 12px;
+            color: #aaa096;
+            margin-bottom: 24px;
+            line-height: 1.5;
+        }
+
+        /* FORM */
+
+        label {
+            display: block;
+            color: #d9cfc1;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        select,
+        input {
+            width: 100%;
+            padding: 13px 14px;
+            background: #0e0d0b;
+            border: 1px solid #44301c;
+            border-radius: 9px;
+            color: #fff8ef;
+            font-size: 13px;
+            outline: none;
+            margin-bottom: 20px;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #ffad4d;
+            box-shadow: 0 0 0 3px rgba(255, 159, 54, 0.08);
+        }
+
+        select option {
+            background: #171410;
+            color: #fff8ef;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px 18px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #ffd36b, #ff9f36);
+            color: #211308;
+            font-size: 13px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 7px 20px rgba(255, 159, 54, 0.17);
+        }
+
+        /* STOCK RECORDS */
+
+        .full-card {
+            margin-bottom: 24px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .section-heading h3 {
+            font-size: 17px;
+            color: #fff8ef;
+        }
+
+        .section-tag {
+            color: #ffbd67;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: bold;
+        }
+
+        /* TABLES */
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 550px;
+        }
+
+        th {
+            text-align: left;
+            color: #ffbd67;
+            background: rgba(255, 159, 54, 0.07);
+            padding: 14px 15px;
+            font-size: 11px;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: #ded5c9;
+            font-size: 12px;
+        }
+
+        tr:hover td {
+            background: rgba(255, 159, 54, 0.035);
+        }
+
+        /* ALERTS */
+
+        #stock-alerts {
+            margin-bottom: 18px;
+        }
+
+        #stock-alerts>div {
+            border-radius: 9px;
+            margin-bottom: 10px;
+        }
+
+        /* FOOTER */
+
+        .footer {
+            text-align: center;
+            padding: 22px 0 5px;
+            color: #716b62;
+            font-size: 11px;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            .sidebar {
+                width: 210px;
+            }
+
+            .main-content {
+                width: calc(100% - 210px);
+                margin-left: 210px;
+                padding: 25px 20px;
+            }
+
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 650px) {
+            body {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .sidebar-label,
+            .sidebar-footer {
+                display: none;
+            }
+
+            .sidebar nav {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 5px;
+            }
+
+            .sidebar a {
+                margin: 0;
+                font-size: 11px;
+            }
+
+            .main-content {
+                width: 100%;
+                margin: 0;
+                padding: 22px 15px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .page-title {
+                font-size: 23px;
+            }
+
+            .status-badge {
+                display: none;
+            }
+
+            .hero-banner {
+                padding: 23px 20px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+        }
+
+        /* FUEL TANK VISUALIZATION */
+
+        .tank-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+            margin-bottom: 25px;
+        }
+
+        .tank-card {
+            background: linear-gradient(145deg, #211e19, #12110f);
+            border: 1px solid rgba(255, 179, 80, 0.16);
+            border-radius: 16px;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .tank-name {
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .tank-capacity {
+            font-size: 11px;
+            color: #aaa096;
+            margin-bottom: 18px;
+        }
+
+        .tank {
+            width: 115px;
+            height: 175px;
+            margin: 0 auto 18px;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid #8b8174;
+            border-radius: 18px 18px 25px 25px;
+            background: rgba(255, 255, 255, 0.035);
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.6);
+        }
+
+        .tank-fill {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 0%;
+            transition: height 1.2s ease;
+            animation: liquidGlow 3s infinite alternate;
+        }
+
+        .tank-fill.petrol {
+            background: linear-gradient(180deg, #ffe68a, #e6ad27);
+        }
+
+        .tank-fill.diesel {
+            background: linear-gradient(180deg, #9be69a, #238b50);
+        }
+
+        .tank-fill.biodiesel {
+            background: linear-gradient(180deg, #ffd18a, #c87935);
+        }
+
+        .tank-percentage {
+            font-size: 23px;
+            font-weight: bold;
+            color: #ffd36b;
+            margin-bottom: 5px;
+        }
+
+        .tank-quantity {
+            color: #ded5c9;
+            font-size: 12px;
+        }
+
+        .tank-status {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 10px;
+            background: rgba(255, 159, 54, 0.09);
+            color: #ffd36b;
+        }
+
+        @keyframes liquidGlow {
+            from {
+                filter: brightness(0.95);
+            }
+
+            to {
+                filter: brightness(1.12);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .tank-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .tank-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* FUELX MASTER SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            padding: 26px 16px;
+            overflow-y: auto;
+            border-right: 1px solid rgba(255, 255, 255, .10);
+            background:
+                radial-gradient(circle at 30% 0%, rgba(255, 157, 47, .16), transparent 30%),
+                #11100d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 37px;
+            padding: 5px 9px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            color: #281403;
+            font-size: 21px;
+            font-weight: bold;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd36b, #ff9f36);
+            box-shadow: 0 0 24px rgba(255, 157, 47, .42);
+        }
+
+        .brand strong {
+            font-size: 19px;
+            letter-spacing: 3px;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 3px;
+            color: #9c9389;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            margin: 0 0 9px 10px;
+            color: #7e756d;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .sidebar .nav-link {
+            display: block;
+            margin-bottom: 6px;
+            padding: 12px;
+            color: #c9c0b5;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #fff3df;
+            border-color: rgba(255, 157, 47, .32);
+            background: rgba(255, 157, 47, .11);
+        }
+
+        .sidebar .nav-link span {
+            display: inline-block;
+            width: 27px;
+            color: #ffad4d;
+            text-align: center;
+        }
+
+        .sidebar .logout {
+            display: block;
+            margin: 30px 5px 0;
+            padding: 12px;
+            color: #ffc8c8;
+            font-size: 13px;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid rgba(255, 100, 100, .28);
+            border-radius: 10px;
+            background: rgba(170, 30, 30, .14);
+        }
+
+        .main-content {
+            margin-left: 245px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    ```html
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">F</div>
+
+            <div>
+                <strong>FUELX</strong>
+                <small>COMMAND CENTER</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a class="nav-link" href="/dashboard">
+            <span>◉</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="/fuel">
+            <span>⛽</span> Fuel Management
+        </a>
+
+        <a class="nav-link active" href="/stock">
+            <span>▣</span> Stock Management
+        </a>
+
+        <a class="nav-link" href="/customers">
+            <span>♙</span> Customer Management
+        </a>
+
+        <a class="nav-link" href="/billing">
+            <span>₹</span> Billing System
+        </a>
+
+        <a class="nav-link" href="/employees">
+            <span>♚</span> Employee Management
+        </a>
+
+        <a class="nav-link" href="/sales">
+            <span>↗</span> Sales Records
+        </a>
+
+        <a class="nav-link" href="/reports">
+            <span>▥</span> Reports & Summary
+        </a>
+
+        <a class="logout" href="/logout">Logout</a>
+
+    </aside>
+    ```
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+
+            <div>
+                <div class="page-label">INVENTORY CONTROL / STOCK</div>
+                <h1 class="page-title">Stock Management</h1>
+                <p class="page-description">
+                    Monitor fuel availability and manage stock entries.
+                </p>
+            </div>
+
+            <div class="status-badge">● SYSTEM ACTIVE</div>
+
+        </div>
+
+
+        <!-- HERO BANNER -->
+
+        <section class="hero-banner">
+
+            <div class="hero-tag">FUELX INVENTORY SYSTEM</div>
+
+            <h2>Stock Control Center</h2>
+
+            <p>
+                Manage incoming fuel stock, monitor available quantities
+                and maintain a complete record of stock additions.
+            </p>
+
+        </section>
+
+
+        <!-- ADD STOCK + STOCK OVERVIEW -->
+
+        <div class="content-grid">
+
+            <section class="card">
+
+                <h3 class="card-heading">Add New Stock</h3>
+
+                <p class="card-subtitle">
+                    Register a new fuel stock entry in your inventory.
+                </p>
+
+                <form action="/add-stock" method="POST">
+
+                    <label>Select Fuel</label>
+
+                    <select name="fuel_id" required>
+                        <option value="">Select Fuel</option>
+                        <!--FUEL_OPTIONS-->
+                    </select>
+
+                    <label>Quantity to Add (Litres)</label>
+
+                    <input type="number" name="quantity" step="0.01" min="0.01" placeholder="Enter Quantity" required>
+
+                    <button type="submit">
+                        + &nbsp; Add Stock
+                    </button>
+
+                </form>
+
+            </section>
+
+
+            <section class="card">
+
+                <h3 class="card-heading">Inventory Overview</h3>
+
+                <p class="card-subtitle">
+                    Current fuel availability and stock status.
+                </p>
+
+                <div id="stock-alerts">
+                    <!--STOCK_ALERTS-->
+                </div>
+
+                <div style="
+                    padding: 17px;
+                    background: rgba(255, 159, 54, 0.06);
+                    border: 1px solid rgba(255, 179, 80, 0.13);
+                    border-radius: 11px;
+                ">
+                    <div style="
+                        color: #ffbd67;
+                        font-size: 11px;
+                        font-weight: bold;
+                        letter-spacing: 1px;
+                        margin-bottom: 9px;
+                    ">
+                        INVENTORY STATUS
+                    </div>
+
+                    <p style="
+                        color: #c9c0b5;
+                        font-size: 12px;
+                        line-height: 1.7;
+                    ">
+                        Check the available stock table below to review
+                        fuel quantities and identify low-stock items.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- AVAILABLE STOCK -->
+
+        <section class="card full-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Available Fuel Stock</h3>
+                    <p class="card-subtitle" style="margin: 7px 0 0;">
+                        Overview of all currently available fuel.
+                    </p>
+                </div>
+
+                <span class="section-tag">LIVE INVENTORY</span>
+
+            </div>
+
+            <div class="tank-grid" id="tank-visualization">
+
+                <!--TANK_VISUALIZATION-->
+
+            </div>
+
+            <div class="table-wrapper" id="stock-records">
+                <!--STOCK_RECORDS-->
+            </div>
+
+        </section>
+
+
+        <!-- STOCK HISTORY -->
+
+        <section class="card full-card">
+
+            <div class="section-heading">
+
+                <div>
+                    <h3>Stock Addition History</h3>
+                    <p class="card-subtitle" style="margin: 7px 0 0;">
+                        Records of previously added fuel stock.
+                    </p>
+                </div>
+
+                <span class="section-tag">ACTIVITY LOG</span>
+
+            </div>
+
+            <div class="table-wrapper" id="stock-history">
+                <!--STOCK_HISTORY-->
+            </div>
+
+        </section>
+
+
+        <div class="footer">
+            © 2026 FUELX. All Rights Reserved.<br>
+            Developed by Naitik Parihar, Krishna Singh & Pragun Sharma
+        </div>
+
+    </main>
+
+</body>
+
+</html>
