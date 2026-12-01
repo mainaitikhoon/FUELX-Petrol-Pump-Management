@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FUELX | About Us</title>
+    <link rel="icon" type="image/png" href="/static/favicon.png">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #080d18;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            padding: 45px 25px;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 65px;
+        }
+
+        .logo {
+            font-size: 30px;
+            font-weight: 800;
+            color: #f5b942;
+            letter-spacing: 3px;
+        }
+
+        .back-btn {
+            text-decoration: none;
+            color: #f5b942;
+            border: 1px solid #f5b942;
+            padding: 10px 20px;
+            border-radius: 8px;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #f5b942;
+            color: #080d18;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 55px;
+        }
+
+        .heading span {
+            color: #f5b942;
+            letter-spacing: 4px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .heading h1 {
+            font-size: 43px;
+            margin: 15px 0;
+        }
+
+        .heading p {
+            color: #9ba8bb;
+            font-size: 16px;
+        }
+
+        .team {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .developer-card {
+            background: linear-gradient(145deg, #151f31, #0e1625);
+            border: 1px solid #29364a;
+            border-radius: 18px;
+            padding: 35px 22px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .developer-card:hover {
+            transform: translateY(-9px);
+            border-color: #f5b942;
+            box-shadow: 0 12px 35px #00000055;
+        }
+
+        .avatar {
+            width: 115px;
+            height: 115px;
+            margin: 0 auto 22px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f5b942, #bd7914);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #101827;
+            font-size: 35px;
+            font-weight: 800;
+            border: 4px solid #ffffff20;
+        }
+
+        .developer-card h2 {
+            font-size: 22px;
+            margin-bottom: 8px;
+        }
+
+        .role {
+            color: #f5b942;
+            font-size: 13px;
+            letter-spacing: 1px;
+            margin-bottom: 22px;
+        }
+
+        .social-link {
+            display: inline-block;
+            text-decoration: none;
+            color: #ffffff;
+            background: #202d42;
+            padding: 10px 18px;
+            border-radius: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .social-link:hover {
+            background: #f5b942;
+            color: #080d18;
+        }
+
+        .contact-section {
+            margin-top: 75px;
+            background: linear-gradient(135deg, #17243a, #101827);
+            border: 1px solid #344258;
+            border-radius: 18px;
+            padding: 40px 25px;
+            text-align: center;
+        }
+
+        .contact-section h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .contact-section p {
+            color: #aab5c5;
+            margin-bottom: 28px;
+        }
+
+        .contact-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .contact-btn {
+            text-decoration: none;
+            padding: 13px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .email-btn {
+            background: #f5b942;
+            color: #101827;
+        }
+
+        .whatsapp-btn {
+            background: #168b58;
+            color: white;
+        }
+
+        .contact-btn:hover {
+            transform: translateY(-4px);
+            opacity: 0.9;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 65px;
+            padding: 25px;
+            border-top: 1px solid #29364a;
+            color: #8290a5;
+            font-size: 13px;
+        }
+
+        footer span {
+            color: #f5b942;
+        }
+
+        @media(max-width: 800px) {
+            .team {
+                grid-template-columns: 1fr;
+            }
+
+            .heading h1 {
+                font-size: 32px;
+            }
+
+            .top-bar {
+                margin-bottom: 45px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="top-bar">
+            <div class="logo">FUELX</div>
+            <a href="/dashboard" class="back-btn">← Dashboard</a>
+        </div>
+
+        <section class="heading">
+            <span>THE PEOPLE BEHIND FUELX</span>
+            <h1>Meet Our Developers</h1>
+            <p>The team behind the FUELX Petrol Pump Management System.</p>
+        </section>
+
+        <section class="team">
+
+            <!-- NAITIK -->
+            <div class="developer-card">
+                <div class="avatar">NP</div>
+                <h2>Naitik Parihar</h2>
+                <div class="role">DEVELOPER</div>
+
+                <a class="social-link"
+                   href="https://www.instagram.com/mainxitikhoon/"
+                   target="_blank">
+                    Instagram ↗
+                </a>
+            </div>
+
+            <!-- PRAGUN -->
+            <div class="developer-card">
+                <div class="avatar">PS</div>
+                <h2>Pragun Sharma</h2>
+                <div class="role">DEVELOPER</div>
+
+                <a class="social-link"
+                   href="https://www.instagram.com/pragunshrma/"
+                   target="_blank">
+                    Instagram ↗
+                </a>
+            </div>
+
+            <!-- KRISHNA -->
+            <div class="developer-card">
+                <div class="avatar">KS</div>
+                <h2>Krishna Singh</h2>
+                <div class="role">DEVELOPER</div>
+
+                <a class="social-link"
+                   href="https://www.instagram.com/singhkrishxna/"
+                   target="_blank">
+                    Instagram ↗
+                </a>
+            </div>
+
+        </section>
+
+        <section class="contact-section">
+            <h2>Get In Touch</h2>
+            <p>Have questions or feedback? Connect with Team FUELX.</p>
+
+            <div class="contact-buttons">
+
+                <a class="contact-btn email-btn"
+                   href="mailto:nxitik.business@gmail.com">
+                    ✉ Email Us
+                </a>
+
+                <a class="contact-btn whatsapp-btn"
+                   href="https://wa.me/919045387264"
+                   target="_blank">
+                    WhatsApp Us ↗
+                </a>
+
+            </div>
+        </section>
+
+        <footer>
+            <p>Designed & Developed by <span>Team FUELX</span></p>
+            <p style="margin-top:10px;">
+                © 2026 FUELX. All Rights Reserved.
+            </p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
