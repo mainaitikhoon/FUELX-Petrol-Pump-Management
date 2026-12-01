@@ -10,6 +10,7 @@ import html
 import csv
 import io
 import os
+from database import create_database
 
 # ReportLab is used only for generating downloadable PDF reports.
 from reportlab.lib import colors
@@ -24,6 +25,7 @@ from reportlab.lib.units import mm
 
 
 BASE_DIR = Path(__file__).resolve().parent
+create_database()
 
 HTML_FILE = BASE_DIR / "templates" / "index.html"
 DASHBOARD_FILE = BASE_DIR / "templates" / "dashboard.html"
