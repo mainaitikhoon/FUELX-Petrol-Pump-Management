@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUELX | Secure Login</title>
+
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ff9f36'/%3E%3Ccircle cx='32' cy='32' r='24' fill='%23ffd36b'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='34' font-weight='bold' fill='%232a1604'%3EF%3C/text%3E%3C/svg%3E">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: center;
+            color: #fff7eb;
+            font-family: Arial, Helvetica, sans-serif;
+            background:
+                radial-gradient(circle at 12% 15%, rgba(255, 119, 27, .30), transparent 28%),
+                radial-gradient(circle at 88% 85%, rgba(81, 220, 152, .15), transparent 28%),
+                #100d0a;
+        }
+
+        .login-box {
+            width: min(94%, 1000px);
+            min-height: 580px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            overflow: hidden;
+            border: 1px solid rgba(255, 187, 97, .22);
+            border-radius: 26px;
+            background: rgba(16, 13, 10, .88);
+            box-shadow: 0 28px 70px rgba(0, 0, 0, .58);
+        }
+
+        .brand-side {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 52px;
+            background: linear-gradient(145deg, rgba(255, 138, 34, .22), rgba(43, 28, 14, .08));
+        }
+
+        .logo {
+            width: 84px;
+            height: 84px;
+            display: grid;
+            place-items: center;
+            margin-bottom: 26px;
+            color: #2f1704;
+            font-size: 38px;
+            font-weight: bold;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 27%, #fff7c7, #ffd36b 34%, #ff9f36 72%);
+            box-shadow: 0 0 35px rgba(255, 159, 54, .44);
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 58px;
+            letter-spacing: 5px;
+        }
+
+        h2 {
+            margin: 13px 0 0;
+            color: #ffd36b;
+            font-size: 20px;
+        }
+
+        .brand-side p {
+            max-width: 350px;
+            color: #c8b7a2;
+            line-height: 1.7;
+        }
+
+        .online {
+            width: fit-content;
+            margin-top: 20px;
+            padding: 9px 13px;
+            color: #c6f8dc;
+            font-size: 12px;
+            border: 1px solid rgba(81, 220, 152, .30);
+            border-radius: 30px;
+            background: rgba(34, 132, 84, .15);
+        }
+
+        .form-side {
+            display: flex;
+            align-items: center;
+            padding: 46px;
+        }
+
+        form {
+            width: 100%;
+        }
+
+        h3 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        .subtext {
+            margin: 10px 0 25px;
+            color: #c8b7a2;
+            font-size: 14px;
+        }
+
+        label {
+            display: block;
+            margin: 0 0 8px;
+            color: #ffe3b5;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            color: #fff7eb;
+            border: 1px solid rgba(255, 207, 135, .25);
+            border-radius: 11px;
+            outline: none;
+            background: rgba(255, 255, 255, .05);
+        }
+
+        input:focus {
+            border-color: #ff9f36;
+            box-shadow: 0 0 0 4px rgba(255, 159, 54, .11);
+        }
+
+        .roles {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .role-option input {
+            display: none;
+        }
+
+        .role-option span {
+            display: block;
+            padding: 11px 5px;
+            cursor: pointer;
+            color: #c8b7a2;
+            font-size: 12px;
+            font-weight: bold;
+            text-align: center;
+            border: 1px solid rgba(255, 207, 135, .20);
+            border-radius: 10px;
+        }
+
+        .role-option input:checked+span {
+            color: #2a1604;
+            background: linear-gradient(135deg, #ffd36b, #ff9f36);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            cursor: pointer;
+            color: #281403;
+            font-size: 15px;
+            font-weight: bold;
+            border: none;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #ffd36b, #ff9f36);
+        }
+
+        .help-links {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .help-links a {
+            padding: 9px 11px;
+            color: #ead5b5;
+            font-size: 12px;
+            text-decoration: none;
+            border: 1px solid rgba(255, 207, 135, .18);
+            border-radius: 9px;
+        }
+
+        .footer {
+            margin-top: 20px;
+            color: #8d7b66;
+            font-size: 11px;
+            line-height: 1.65;
+            text-align: center;
+        }
+
+        @media (max-width: 760px) {
+            .login-box {
+                grid-template-columns: 1fr;
+            }
+
+            .brand-side,
+            .form-side {
+                padding: 35px 27px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-box">
+
+        <section class="brand-side">
+            <div class="logo">F</div>
+            <h1>FUELX</h1>
+            <h2>Smart Petrol Pump Management System</h2>
+
+            <p>
+                Manage fuel, stock, billing, customers, employees,
+                sales, and reports from one secure command center.
+            </p>
+
+            <div class="online">● FUELX System Online</div>
+        </section>
+
+        <section class="form-side">
+
+            <form action="/login" method="POST">
+
+                <h3>Welcome Back</h3>
+
+                <p class="subtext">
+                    Select your role and enter your credentials.
+                </p>
+
+                <div class="input-group">
+                    <label for="username">Username</label>
+                    <input id="username" type="text" name="username" placeholder="Enter username" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password</label>
+                    <input id="password" type="password" name="password" placeholder="Enter password" required>
+                </div>
+
+                <label>Login As</label>
+
+                <div class="roles">
+                    <label class="role-option">
+                        <input type="radio" name="role" value="Owner" checked>
+                        <span>Owner</span>
+                    </label>
+
+                    <label class="role-option">
+                        <input type="radio" name="role" value="Manager">
+                        <span>Manager</span>
+                    </label>
+
+                    <label class="role-option">
+                        <input type="radio" name="role" value="Salesman">
+                        <span>Salesman</span>
+                    </label>
+                </div>
+
+                <button type="submit">Secure Login →</button>
+
+                <div class="help-links">
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=nxitik.business@gmail.com&su=FUELX%20Support"
+                        target="_blank">
+                        ✉ Email Support
+                    </a>
+
+                    <a href="https://wa.me/919045387264?text=Hello%20FUELX%20Support%2C%20I%20need%20help."
+                        target="_blank">
+                        ☏ WhatsApp Help
+                    </a>
+                </div>
+
+                <p class="footer">
+                    © 2026 FUELX. All Rights Reserved.<br>
+                    Developed by Naitik Parihar, Krishna Singh & Pragun Sharma
+                </p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
