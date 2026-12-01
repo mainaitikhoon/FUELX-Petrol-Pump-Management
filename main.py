@@ -11,6 +11,7 @@ import csv
 import io
 import os
 from database import create_database
+import mimetypes
 
 # ReportLab is used only for generating downloadable PDF reports.
 from reportlab.lib import colors
@@ -633,6 +634,40 @@ class FuelXHandler(BaseHTTPRequestHandler):
                 self.wfile.write(css_content)
             except FileNotFoundError:
                 self.send_error(404, "FUELX theme.css file not found")
+            return
+        
+        if requested_path.startswith("/static/"):
+            try:
+                static_dir = (BASE_DIR / "static").resolve()
+                file_path = (BASE_DIR / requested_path.lstrip("/")).resolve()
+
+                if static_dir not in file_path.parents:
+                    self.send_error(403, "Access denied")
+                    return
+
+                if not file_path.is_file():
+                    self.send_error(404, "Static file not found")
+                    return
+
+                file_content = file_path.read_bytes()
+                content_type = mimetypes.guess_type(str(file_path))[0]
+
+                self.send_response(200)
+                self.send_header(
+                    "Content-Type",
+                    content_type or "application/octet-stream"
+                )
+                self.send_header(
+                    "Content-Length",
+                    str(len(file_content))
+                )
+                self.end_headers()
+                self.wfile.write(file_content)
+
+            except Exception as error:
+                print("Static file error:", error)
+                self.send_error(500, "Unable to load static file")
+
             return
 
         # All CSV and PDF exports require an active admin session.
