@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FUELX | Sales Records</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: #fff8ef;
+            font-family: Arial, Helvetica, sans-serif;
+            background: #090806;
+        }
+
+        .app {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 245px 1fr;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            width: 245px;
+            height: 100vh;
+            padding: 26px 16px;
+            overflow-y: auto;
+            border-right: 1px solid rgba(255,255,255,.10);
+            background:
+                radial-gradient(circle at 30% 0%, rgba(255,157,47,.16), transparent 30%),
+                #11100d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 37px;
+            padding: 5px 9px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            color: #281403;
+            font-size: 21px;
+            font-weight: bold;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd36b, #ff9f36);
+            box-shadow: 0 0 24px rgba(255,157,47,.42);
+        }
+
+        .brand strong {
+            font-size: 19px;
+            letter-spacing: 3px;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 3px;
+            color: #9c9389;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            margin: 0 0 9px 10px;
+            color: #7e756d;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            display: block;
+            margin-bottom: 6px;
+            padding: 12px;
+            color: #c9c0b5;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff3df;
+            border-color: rgba(255,157,47,.32);
+            background: rgba(255,157,47,.11);
+        }
+
+        .nav-link span {
+            display: inline-block;
+            width: 27px;
+            color: #ffad4d;
+            text-align: center;
+        }
+
+        .logout {
+            display: block;
+            margin: 30px 5px 0;
+            padding: 12px;
+            color: #ffc8c8;
+            font-size: 13px;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid rgba(255,100,100,.28);
+            border-radius: 10px;
+            background: rgba(170,30,30,.14);
+        }
+
+        /* CONTENT */
+
+        .content {
+            grid-column: 2;
+            min-height: 100vh;
+            padding: 30px 35px;
+            overflow-x: hidden;
+            background:
+                radial-gradient(circle at 90% 10%, rgba(255,157,47,.13), transparent 26%),
+                radial-gradient(circle at 13% 90%, rgba(80,229,154,.08), transparent 24%),
+                #090806;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 28px;
+        }
+
+        .topbar p {
+            margin: 0;
+            color: #aaa096;
+            font-size: 11px;
+            letter-spacing: 1.4px;
+        }
+
+        .topbar h1 {
+            margin: 8px 0 0;
+            font-size: 28px;
+        }
+
+        .online {
+            padding: 10px 14px;
+            color: #c4f6db;
+            font-size: 12px;
+            border: 1px solid rgba(80,229,154,.28);
+            border-radius: 22px;
+            background: rgba(35,145,92,.13);
+        }
+
+        /* BANNER */
+
+        .banner {
+            margin-bottom: 25px;
+            padding: 30px;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 22px;
+            background:
+                linear-gradient(115deg, rgba(255,157,47,.17), transparent 50%),
+                #15120e;
+        }
+
+        .banner p {
+            margin: 0;
+            color: #ffbd67;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .banner h2 {
+            margin: 12px 0 8px;
+            font-size: 27px;
+        }
+
+        .banner h2 span {
+            color: #ffad4d;
+        }
+
+        .banner .description {
+            color: #bbb1a5;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* RECORDS */
+
+        .records-card {
+            padding: 27px;
+            overflow-x: auto;
+            border: 1px solid rgba(255,255,255,.11);
+            border-radius: 16px;
+            background: linear-gradient(145deg, #211e19, #12110f);
+        }
+
+        .records-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 22px;
+        }
+
+        .records-heading h2 {
+            margin: 0;
+            color: #ffd36b;
+            font-size: 19px;
+        }
+
+        .records-label {
+            color: #aaa096;
+            font-size: 11px;
+            letter-spacing: 1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #eee4d7;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            padding: 15px 13px;
+            text-align: left;
+            color: #ffd36b;
+            background: #17130f;
+            border-bottom: 1px solid #49351f;
+        }
+
+        td {
+            padding: 14px 13px;
+            color: #d4c9bb;
+            border-bottom: 1px solid #30271e;
+        }
+
+        tr:hover td {
+            background: rgba(255,159,54,.035);
+        }
+
+        /* DOWNLOAD BUTTON */
+
+        .download-section {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 22px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            padding: 12px 20px;
+            color: #17100a;
+            font-size: 13px;
+            font-weight: bold;
+            text-decoration: none;
+            border-radius: 9px;
+            background: linear-gradient(135deg, #ff9f36, #ffd36b);
+            transition: .2s;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(255,159,54,.20);
+        }
+
+        footer {
+            margin-top: 28px;
+        }
+
+        footer a {
+            display: inline-block;
+            padding: 11px 18px;
+            color: #ffd36b;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid #624323;
+            border-radius: 9px;
+        }
+
+        @media (max-width: 900px) {
+
+            .app {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: relative;
+                width: auto;
+                height: auto;
+            }
+
+            .content {
+                grid-column: 1;
+                padding: 22px 16px;
+            }
+        }
+
+        @media (max-width: 600px) {
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .records-card {
+                padding: 18px;
+            }
+
+            .banner {
+                padding: 22px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">F</div>
+
+            <div>
+                <strong>FUELX</strong>
+                <small>COMMAND CENTER</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a class="nav-link" href="/dashboard">
+            <span>◉</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="/fuel">
+            <span>⛽</span> Fuel Management
+        </a>
+
+        <a class="nav-link" href="/stock">
+            <span>▣</span> Stock Management
+        </a>
+
+        <a class="nav-link" href="/customers">
+            <span>♙</span> Customer Management
+        </a>
+
+        <a class="nav-link" href="/billing">
+            <span>₹</span> Billing System
+        </a>
+
+        <a class="nav-link" href="/employees">
+            <span>♚</span> Employee Management
+        </a>
+
+        <a class="nav-link active" href="/sales">
+            <span>↗</span> Sales Records
+        </a>
+
+        <a class="nav-link" href="/reports">
+            <span>▥</span> Reports & Summary
+        </a>
+
+        <a class="logout" href="/logout">Logout</a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="content">
+
+        <header class="topbar">
+
+            <div>
+                <p>FUELX • PETROL PUMP MANAGEMENT SYSTEM</p>
+                <h1>Sales Records</h1>
+            </div>
+
+            <div class="online">● System Online</div>
+
+        </header>
+
+        <section class="banner">
+
+            <p>BUSINESS TRANSACTION HISTORY</p>
+
+            <h2>Track Your <span>Sales Performance</span></h2>
+
+            <div class="description">
+                Monitor every fuel transaction, review customer purchases
+                and maintain a complete record of business sales.
+            </div>
+
+        </section>
+
+        <section class="records-card">
+
+            <div class="records-heading">
+
+                <h2>All Sales Transactions</h2>
+
+                <span class="records-label">
+                    TRANSACTION DATABASE
+                </span>
+
+            </div>
+
+            <!--SALES_RECORDS-->
+
+            <div class="download-section">
+
+                <a href="/export-sales" class="download-btn">
+                    ↓ Download Sales CSV
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>
