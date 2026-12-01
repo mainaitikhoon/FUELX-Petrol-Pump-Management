@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUELX | Customer Management</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            background:
+                radial-gradient(circle at 85% 5%, rgba(255, 159, 54, 0.10), transparent 28%),
+                radial-gradient(circle at 10% 90%, rgba(65, 120, 65, 0.07), transparent 25%),
+                #090806;
+            color: #fff8ef;
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            padding: 28px 18px;
+            background:
+                radial-gradient(circle at top left, rgba(255, 159, 54, 0.09), transparent 35%),
+                #11100d;
+            border-right: 1px solid #302519;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding-left: 8px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #ff9f36, #ffd36b);
+            color: #17100a;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .brand h2 {
+            font-size: 21px;
+            letter-spacing: 2px;
+            color: #ffd36b;
+        }
+
+        .brand p {
+            font-size: 9px;
+            color: #aaa096;
+            letter-spacing: 1.5px;
+            margin-top: 3px;
+        }
+
+        .sidebar-label {
+            color: #80766b;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin: 25px 10px 12px;
+        }
+
+        .sidebar a {
+            display: block;
+            text-decoration: none;
+            color: #c9c0b5;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: linear-gradient(90deg, rgba(255, 159, 54, 0.18), transparent);
+            color: #ffd36b;
+            border-left: 3px solid #ff9f36;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            flex: 1;
+            padding: 38px 45px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 28px;
+            color: #fff8ef;
+        }
+
+        .topbar p {
+            color: #aaa096;
+            font-size: 13px;
+            margin-top: 7px;
+        }
+
+        .status {
+            color: #ffd36b;
+            background: rgba(255, 159, 54, 0.10);
+            border: 1px solid #54391e;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        /* BANNER */
+
+        .hero-banner {
+            background: linear-gradient(110deg, #302012, #15120e 65%);
+            border: 1px solid #69431f;
+            border-radius: 22px;
+            padding: 28px 32px;
+            margin-bottom: 30px;
+        }
+
+        .hero-banner span {
+            color: #ffbd67;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .hero-banner h2 {
+            font-size: 25px;
+            margin-top: 10px;
+            color: #fff8ef;
+        }
+
+        .hero-banner p {
+            color: #b9aa98;
+            margin-top: 9px;
+            font-size: 14px;
+        }
+
+        /* FORM CARD */
+
+        .card {
+            background: linear-gradient(145deg, #211e19, #12110f);
+            border: 1px solid #3d3021;
+            border-radius: 16px;
+            padding: 27px;
+            margin-bottom: 28px;
+        }
+
+        .card h2 {
+            color: #ffd36b;
+            font-size: 19px;
+            margin-bottom: 23px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #c9c0b5;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px 15px;
+            background: #0d0c0a;
+            border: 1px solid #443526;
+            border-radius: 9px;
+            color: #fff8ef;
+            font-size: 14px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #ffad4d;
+            box-shadow: 0 0 0 3px rgba(255, 159, 54, 0.10);
+        }
+
+        input::placeholder {
+            color: #746b61;
+        }
+
+        button {
+            background: linear-gradient(135deg, #ff9f36, #ffd36b);
+            color: #17100a;
+            border: none;
+            padding: 13px 24px;
+            border-radius: 9px;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 23px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 18px rgba(255, 159, 54, 0.2);
+        }
+
+        /* CUSTOMER RECORDS */
+
+        .records-card {
+            overflow: hidden;
+        }
+
+        .records-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            gap: 10px;
+        }
+
+        .records-heading h2 {
+            margin: 0;
+        }
+
+        .records-label {
+            font-size: 11px;
+            color: #aaa096;
+            letter-spacing: 1px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            color: #eee4d7;
+            font-size: 13px;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 13px;
+            background: #17130f;
+            color: #ffd36b;
+            border-bottom: 1px solid #49351f;
+            white-space: nowrap;
+        }
+
+        td {
+            padding: 14px 13px;
+            border-bottom: 1px solid #30271e;
+            color: #d4c9bb;
+        }
+
+        tr:hover td {
+            background: rgba(255, 159, 54, 0.035);
+        }
+
+        /* BACK BUTTONS */
+
+        .footer-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .footer-links a {
+            text-decoration: none;
+            padding: 11px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .back-link {
+            color: #ffd36b;
+            border: 1px solid #624323;
+        }
+
+        .logout-link {
+            color: #ff9c83;
+            border: 1px solid #63352c;
+        }
+
+        .footer-links a:hover {
+            background: rgba(255, 159, 54, 0.10);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 900px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                padding: 18px;
+            }
+
+            .brand {
+                margin-bottom: 15px;
+            }
+
+            .sidebar-label {
+                display: none;
+            }
+
+            .sidebar a {
+                display: inline-block;
+                margin: 4px;
+            }
+
+            .main-content {
+                padding: 25px 18px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .hero-banner {
+                padding: 22px;
+            }
+
+            .card {
+                padding: 18px;
+            }
+
+            .records-card {
+                overflow-x: auto;
+            }
+        }
+
+        /* FUELX MASTER SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 245px;
+            height: 100vh;
+            padding: 26px 16px;
+            overflow-y: auto;
+            border-right: 1px solid rgba(255, 255, 255, .10);
+            background:
+                radial-gradient(circle at 30% 0%, rgba(255, 157, 47, .16), transparent 30%),
+                #11100d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 37px;
+            padding: 5px 9px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            color: #281403;
+            font-size: 21px;
+            font-weight: bold;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd36b, #ff9f36);
+            box-shadow: 0 0 24px rgba(255, 157, 47, .42);
+        }
+
+        .brand strong {
+            font-size: 19px;
+            letter-spacing: 3px;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 3px;
+            color: #9c9389;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            margin: 0 0 9px 10px;
+            color: #7e756d;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .sidebar .nav-link {
+            display: block;
+            margin-bottom: 6px;
+            padding: 12px;
+            color: #c9c0b5;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .sidebar .nav-link:hover,
+        .sidebar .nav-link.active {
+            color: #fff3df;
+            border-color: rgba(255, 157, 47, .32);
+            background: rgba(255, 157, 47, .11);
+        }
+
+        .sidebar .nav-link span {
+            display: inline-block;
+            width: 27px;
+            color: #ffad4d;
+            text-align: center;
+        }
+
+        .sidebar .logout {
+            display: block;
+            margin: 30px 5px 0;
+            padding: 12px;
+            color: #ffc8c8;
+            font-size: 13px;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid rgba(255, 100, 100, .28);
+            border-radius: 10px;
+            background: rgba(170, 30, 30, .14);
+        }
+
+        .main-content {
+            margin-left: 245px;
+        }
+
+        @media (max-width: 900px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+        }
+
+        td:last-child {
+            white-space: nowrap;
+        }
+
+        td:last-child>div {
+            display: flex !important;
+            flex-direction: row !important;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: nowrap;
+        }
+
+        td:last-child form {
+            display: inline-flex !important;
+            margin: 0 !important;
+        }
+
+        td:last-child a,
+        td:last-child button {
+            margin: 0 !important;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">F</div>
+            <div>
+                <strong>FUELX</strong>
+                <small>COMMAND CENTER</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a class="nav-link" href="/dashboard">
+            <span>◉</span> Dashboard
+        </a>
+
+        <a class="nav-link" href="/fuel">
+            <span>⛽</span> Fuel Management
+        </a>
+
+        <a class="nav-link" href="/stock">
+            <span>▣</span> Stock Management
+        </a>
+
+        <a class="nav-link active" href="/customers">
+            <span>♙</span> Customer Management
+        </a>
+
+        <a class="nav-link" href="/billing">
+            <span>₹</span> Billing System
+        </a>
+
+        <a class="nav-link" href="/employees">
+            <span>♚</span> Employee Management
+        </a>
+
+        <a class="nav-link" href="/sales">
+            <span>↗</span> Sales Records
+        </a>
+
+        <a class="nav-link" href="/reports">
+            <span>▥</span> Reports & Summary
+        </a>
+
+        <a class="logout" href="/logout">Logout</a>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <div class="topbar">
+            <div>
+                <h1>Customer Management</h1>
+                <p>Manage customer information and records.</p>
+            </div>
+
+            <div class="status">● SYSTEM ONLINE</div>
+        </div>
+
+        <section class="hero-banner">
+            <span>CUSTOMER DATABASE</span>
+            <h2>Customer Management System</h2>
+            <p>Add new customers and manage their registered information.</p>
+        </section>
+
+        <!-- ADD CUSTOMER -->
+
+        <section class="card">
+
+            <h2>＋ Add New Customer</h2>
+
+            <form action="/add-customer" method="POST">
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label>Customer Name</label>
+                        <input type="text" name="customer_name" placeholder="Enter customer name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Phone Number</label>
+                        <input type="tel" name="phone" placeholder="Enter phone number" required>
+                    </div>
+
+                </div>
+
+                <button type="submit">Add Customer →</button>
+
+            </form>
+
+        </section>
+
+        <!-- CUSTOMER RECORDS -->
+
+        <section class="card records-card">
+
+            <div class="records-heading">
+                <h2>Customer Records</h2>
+                <span class="records-label">REGISTERED CUSTOMERS</span>
+            </div>
+
+            <!--CUSTOMER_RECORDS-->
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
