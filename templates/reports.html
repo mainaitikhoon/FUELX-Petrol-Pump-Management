@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUELX | Reports & Summary</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            color: #fff8ef;
+            background: #090806;
+        }
+
+        .app {
+            display: grid;
+            grid-template-columns: 245px 1fr;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            position: fixed;
+            width: 245px;
+            height: 100vh;
+            padding: 26px 16px;
+            overflow-y: auto;
+            border-right: 1px solid rgba(255,255,255,.10);
+            background:
+                radial-gradient(circle at 30% 0%, rgba(255,157,47,.16), transparent 30%),
+                #11100d;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 37px;
+            padding: 5px 9px;
+        }
+
+        .logo {
+            width: 43px;
+            height: 43px;
+            display: grid;
+            place-items: center;
+            color: #281403;
+            font-size: 21px;
+            font-weight: bold;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ffd36b, #ff9f36);
+            box-shadow: 0 0 24px rgba(255,157,47,.42);
+        }
+
+        .brand strong {
+            font-size: 19px;
+            letter-spacing: 3px;
+        }
+
+        .brand small {
+            display: block;
+            margin-top: 3px;
+            color: #9c9389;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .menu-title {
+            margin: 0 0 9px 10px;
+            color: #7e756d;
+            font-size: 10px;
+            letter-spacing: 1.5px;
+        }
+
+        .nav-link {
+            display: block;
+            margin-bottom: 6px;
+            padding: 12px;
+            color: #c9c0b5;
+            font-size: 13px;
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            transition: .2s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #fff3df;
+            border-color: rgba(255,157,47,.32);
+            background: rgba(255,157,47,.11);
+        }
+
+        .nav-link span {
+            display: inline-block;
+            width: 27px;
+            color: #ffad4d;
+            text-align: center;
+        }
+
+        .logout {
+            display: block;
+            margin: 30px 5px 0;
+            padding: 12px;
+            color: #ffc8c8;
+            font-size: 13px;
+            text-align: center;
+            text-decoration: none;
+            border: 1px solid rgba(255,100,100,.28);
+            border-radius: 10px;
+            background: rgba(170,30,30,.14);
+        }
+
+        .content {
+            grid-column: 2;
+            min-width: 0;
+            padding: 35px;
+            background:
+                radial-gradient(circle at 90% 0%, rgba(255,157,47,.10), transparent 28%),
+                radial-gradient(circle at 0% 100%, rgba(40,130,80,.07), transparent 30%),
+                #090806;
+        }
+
+        .page-header {
+            margin-bottom: 30px;
+        }
+
+        .page-header small {
+            color: #ffbd67;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .page-header h1 {
+            margin-top: 9px;
+            font-size: 30px;
+        }
+
+        .page-header p {
+            margin-top: 9px;
+            color: #aaa096;
+            font-size: 13px;
+        }
+
+        .section-title {
+            margin: 28px 0 16px;
+            font-size: 19px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .stat-card {
+            padding: 21px;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 15px;
+            background: linear-gradient(145deg, #1b1711, #100e0b);
+            transition: .2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255,157,47,.35);
+        }
+
+        .stat-card p {
+            color: #aaa096;
+            font-size: 12px;
+        }
+
+        .stat-card h2 {
+            margin-top: 13px;
+            color: #ffd36b;
+            font-size: 25px;
+        }
+
+        .stat-card small {
+            display: block;
+            margin-top: 8px;
+            color: #81786e;
+            font-size: 11px;
+        }
+
+        .report-panel {
+            margin-top: 20px;
+            padding: 22px;
+            border: 1px solid rgba(255,255,255,.09);
+            border-radius: 15px;
+            background: #14110d;
+        }
+
+        .report-panel h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .table-wrapper {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        th {
+            padding: 13px;
+            color: #ffbd67;
+            text-align: left;
+            background: #21190f;
+        }
+
+        td {
+            padding: 13px;
+            color: #ded5ca;
+            border-bottom: 1px solid rgba(255,255,255,.07);
+        }
+
+        .export-description {
+            color: #aaa096;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .export-group {
+            margin-top: 23px;
+        }
+
+        .export-group h4 {
+            margin-bottom: 12px;
+            color: #ffbd67;
+            font-size: 13px;
+            letter-spacing: .5px;
+        }
+
+        .export-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .export-btn {
+            display: inline-block;
+            padding: 12px 19px;
+            color: #281403;
+            font-size: 12px;
+            font-weight: bold;
+            text-decoration: none;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #ffd36b, #ff9f36);
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 18px rgba(255,157,47,.25);
+        }
+
+        .export-btn.pdf {
+            color: #ffe9c7;
+            border-color: rgba(255,157,47,.35);
+            background: linear-gradient(135deg, #3b2816, #21170f);
+        }
+
+        .export-btn.pdf:hover {
+            border-color: #ffad4d;
+            background: linear-gradient(135deg, #563719, #2c1d10);
+        }
+
+        .footer {
+            margin-top: 35px;
+            padding-top: 18px;
+            color: #716960;
+            font-size: 11px;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,.08);
+        }
+
+        @media(max-width: 1100px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media(max-width: 900px) {
+            .app {
+                display: block;
+            }
+
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .content {
+                padding: 22px;
+            }
+        }
+
+        @media(max-width: 550px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">F</div>
+            <div>
+                <strong>FUELX</strong>
+                <small>COMMAND CENTER</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <a class="nav-link" href="/dashboard"><span>◉</span> Dashboard</a>
+        <a class="nav-link" href="/fuel"><span>⛽</span> Fuel Management</a>
+        <a class="nav-link" href="/stock"><span>▣</span> Stock Management</a>
+        <a class="nav-link" href="/customers"><span>♙</span> Customer Management</a>
+        <a class="nav-link" href="/billing"><span>₹</span> Billing System</a>
+        <a class="nav-link" href="/employees"><span>♚</span> Employee Management</a>
+        <a class="nav-link" href="/sales"><span>↗</span> Sales Records</a>
+        <a class="nav-link active" href="/reports"><span>▥</span> Reports & Summary</a>
+
+        <a class="logout" href="/logout">Logout</a>
+
+    </aside>
+
+    <main class="content">
+
+        <header class="page-header">
+            <small>FUELX / ANALYTICS</small>
+            <h1>Reports & Summary</h1>
+            <p>Business performance, sales analysis and inventory overview.</p>
+        </header>
+
+        <h2 class="section-title">Business Overview</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Revenue</p>
+                <h2><!--TOTAL_REVENUE--></h2>
+                <small>Overall sales revenue</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Bills</p>
+                <h2><!--TOTAL_BILLS--></h2>
+                <small>Number of transactions</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Fuel Sold</p>
+                <h2><!--TOTAL_FUEL_SOLD--></h2>
+                <small>Total quantity sold</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Available Stock</p>
+                <h2><!--AVAILABLE_STOCK--></h2>
+                <small>Current fuel inventory</small>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Fuel-wise Sales Report</h2>
+
+        <section class="report-panel">
+            <h3>Sales Performance by Fuel</h3>
+
+            <div class="table-wrapper">
+                <!--FUEL_SALES_REPORT-->
+            </div>
+        </section>
+
+        <h2 class="section-title">Current Stock Report</h2>
+
+        <section class="report-panel">
+            <h3>Fuel Inventory Status</h3>
+
+            <div class="table-wrapper">
+                <!--STOCK_REPORT-->
+            </div>
+        </section>
+
+        <h2 class="section-title">Customer & Employee Summary</h2>
+
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <p>Total Customers</p>
+                <h2><!--TOTAL_CUSTOMERS--></h2>
+                <small>Registered customers</small>
+            </div>
+
+            <div class="stat-card">
+                <p>Total Employees</p>
+                <h2><!--TOTAL_EMPLOYEES--></h2>
+                <small>Registered employees</small>
+            </div>
+
+        </section>
+
+        <h2 class="section-title">Download Reports</h2>
+
+        <section class="report-panel">
+
+            <h3>Export Business Reports</h3>
+
+            <p class="export-description">
+                Download FUELX business records for documentation, record keeping
+                and analysis. CSV files can be opened in spreadsheet applications,
+                while PDF reports are formatted for viewing and printing.
+            </p>
+
+            <div class="export-group">
+
+                <h4>CSV DOWNLOADS</h4>
+
+                <div class="export-area">
+                    <a class="export-btn" href="/export-sales">Download Sales CSV</a>
+                    <a class="export-btn" href="/export-stock">Download Stock CSV</a>
+                    <a class="export-btn" href="/export-customers">Download Customers CSV</a>
+                    <a class="export-btn" href="/export-employees">Download Employees CSV</a>
+                </div>
+
+            </div>
+
+            <div class="export-group">
+
+                <h4>PDF DOWNLOADS</h4>
+
+                <div class="export-area">
+                    <a class="export-btn pdf" href="/pdf-sales">Download Sales PDF</a>
+                    <a class="export-btn pdf" href="/pdf-stock">Download Stock PDF</a>
+                    <a class="export-btn pdf" href="/pdf-customers">Download Customers PDF</a>
+                    <a class="export-btn pdf" href="/pdf-employees">Download Employees PDF</a>
+                    <a class="export-btn pdf" href="/pdf-summary">Download Business Summary PDF</a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            © 2026 FUELX. All Rights Reserved.<br>
+                Developed by Naitik Parihar, Krishna Singh & Pragun Sharma
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
